@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HogLab — Play the Optimal AI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand">
+      <span class="logo">HOGLAB</span>
+      <span class="tagline">Game-theoretic Hog &middot; play the optimal AI</span>
+    </div>
+    <div class="controls">
+      <button id="new-game" class="ghost">New game</button>
+      <label class="who">
+        <input type="checkbox" id="you-first" checked />
+        <span>I go first</span>
+      </label>
+    </div>
+  </header>
+
+  <main class="board">
+    <section class="players">
+      <article class="player you" id="card-you">
+        <header>
+          <h2>You</h2>
+          <span class="badge" id="turn-badge-you">your turn</span>
+        </header>
+        <div class="score" id="score-you">0</div>
+        <div class="goalbar"><div class="goalbar-fill" id="bar-you"></div></div>
+      </article>
+
+      <article class="probability">
+        <h3>Win probability</h3>
+        <div class="prob-value" id="prob-value">—</div>
+        <div class="probbar">
+          <div class="probbar-fill" id="probbar-fill"></div>
+        </div>
+        <div class="probbar-labels">
+          <span>AI</span><span>50/50</span><span>You</span>
+        </div>
+      </article>
+
+      <article class="player ai" id="card-ai">
+        <header>
+          <h2>AI (optimal)</h2>
+          <span class="badge ai" id="turn-badge-ai">ai turn</span>
+        </header>
+        <div class="score" id="score-ai">0</div>
+        <div class="goalbar"><div class="goalbar-fill" id="bar-ai"></div></div>
+      </article>
+    </section>
+
+    <section class="action-panel">
+      <h3>Roll how many dice?</h3>
+      <p class="hint">Click a number, or hit <kbd>Ask the Oracle</kbd> to reveal the win probability per action.</p>
+      <div class="dice-row" id="dice-row"></div>
+      <div class="oracle-row">
+        <button id="oracle" class="primary">Ask the Oracle</button>
+        <button id="clear-oracle" class="ghost">Clear hints</button>
+      </div>
+    </section>
+
+    <section class="log">
+      <h3>Play log</h3>
+      <ol id="log-list"></ol>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Optimal policy via value iteration over the 100&times;100 state space &middot; V(0,0) &approx; 0.5692</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
