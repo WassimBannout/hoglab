@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hoglab"
+version = "0.1.0"
+description = "Game-theoretic optimal play for the Hog dice game, with a tournament arena and interactive web demo."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Wassim Bannout" }]
+dependencies = [
+    "numpy>=1.26",
+    "flask>=3.0",
+    "matplotlib>=3.8",
+    "rich>=13.7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-cov>=4.1"]
+
+[project.scripts]
+hoglab = "hoglab.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["hoglab*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -q"
